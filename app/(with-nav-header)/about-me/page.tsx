@@ -80,7 +80,7 @@ export default function AboutMe() {
                     <p className="pl-5">U of T Scholars Program: $10K scholarship awarded to first years based on academic merit</p>
                 </div>
                 <div>
-                    <p className="font-bold">Victoria Park Collegiate Institute (September 2025 - June 2025)</p>
+                    <p className="font-bold">Victoria Park Collegiate Institute (September 2021 - June 2025)</p>
                     <p className="pl-5">International Baccalaureate Diploma Program (IBDP); graduated with 42/45</p>
                     <p className="pl-5">Ontario Secondary School Diploma (OSSD)</p>
                 </div>
