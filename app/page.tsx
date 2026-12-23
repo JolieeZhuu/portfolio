@@ -6,77 +6,34 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 
+import { type ChangeEvent, useCallback, useState } from 'react';
+import { Button } from "@/components/ui/button";
+
+
 export default function Home() {
 
     const router = useRouter();
 
-    useEffect(() => {
-        function handleKeyPress(e: KeyboardEvent) {
-            if (e.key === "Enter" || e.key === "Tab") {
-                router.push('/about-me')
-            }
-        }
-        function handleMousePress(e: MouseEvent) {
-            router.push('/about-me')
-        }
-        window.addEventListener("keydown", handleKeyPress);
-        window.addEventListener("click", handleMousePress);
-
-        return () => {
-            // will run only when eventListener is added
-            // must remove otherwise accidental triggers
-            window.removeEventListener("keydown", handleKeyPress);
-            window.removeEventListener("click", handleMousePress);
-        }
-    }, [router])
+    function sendToHomePage() {
+        console.log("clicked")
+        router.push('/home')
+    }
 
     return (
-        <div className="flex flex-col items-center justify-center h-screen pb-20">
-            <div className="text-[var(--foreground)]">
-                <Badge className="text-[var(--foreground)] text-base font-normal">tab</Badge>
-                /
-                <Badge className="text-[var(--foreground)] text-base font-normal">enter</Badge>
-                /
-                <Badge className="text-[var(--foreground)] text-base font-normal">tap</Badge> to continue
+        <div className="flex flex-col items-center justify-center h-screen gap-10 text-zinc-400">
+            <div className='pointer-events-none absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-size-[35px_34px] mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]'></div>
+            <div className="">
+                <h2 className="text-left">WELCOME TO</h2>
+                <h1 className="text-5xl text-center">Jolie Zhu's</h1>
+                <h2 className="text-right">ONE FLOWER GARDEN :)</h2>
             </div>
-            <div className="relative text-left flex">
-                <span 
-                    className="invisible pointer-events-none select-none whitespace-nowrap"
-                    style={{ fontSize: '7em' }}
-                >Jolie Zhu|</span>
 
-                <span className="absolute top-0 left-0 text-[var(--primary)] select-none" style={{ fontSize: '7em' }}>
-                    Jolie
-                </span>
-
-                <div className="absolute top-0 left-0 w-full h-full" 
-                style={{
-                    fontSize: '7em'
-                }}>
-                    <TypeIt
-                        options={{ loop: true }}
-                        getBeforeInit={(instance) => {
-                            instance
-                            .type("Jolie <span style='color: #AD4F4E;'>Zhu</span>")
-                            .pause(3000) // Wait for 3 seconds (3000 milliseconds)
-                            .delete(4)
-                            return instance;
-                        }}
-                    />
-                </div>
+            <div className="max-w-sm text-center">
+                <p>A repository of my accomplishments and things I’m currently growing.</p>
             </div>
-            {/* <div className="">
-                <TypeIt
-                    options={{ speed: 20 }}
-                    getBeforeInit={(instance) => {
-                        instance
-                        .pause(1000)
-                        .type("169 wpm, 97% accuracy ;)")
-                        .pause(2000) // Wait for 3 seconds (3000 milliseconds)
-                        return instance;
-                    }}
-                />
-            </div> */}
+
+            <Button className="bg-transparent border-zinc-500 p-7 hover:bg-zinc-700" variant="default" onClick={sendToHomePage}>click to enter garden</Button>
+            {/* will need animation upon entering garden (like float up) */}
         </div>
     )
 }
