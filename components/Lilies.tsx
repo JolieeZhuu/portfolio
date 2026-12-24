@@ -44,7 +44,7 @@ const PARTS = [
   { node: 'Plane066_Material003_0', mat: 'Material.003', section: 'petals' },
   { node: 'Plane066_stem_0',        mat: 'stem',         section: 'stem' },
   { node: 'Plane066_leaf_0',        mat: 'leaf',         section: 'leaves' },
-]
+] as const
 
 type ModelProps = ThreeElements['group'] & {
     xray?: boolean;
@@ -52,7 +52,7 @@ type ModelProps = ThreeElements['group'] & {
 }
 
 export function Model({ xray = true, onSendHoverLabel, ...props  }: ModelProps) {
-    const { nodes, materials } = useGLTF('/models/lilies.glb')
+    const { nodes, materials } = useGLTF('/models/lilies.glb') as unknown as GLTFResult
     // const [hovered, setHovered] = useState<string | null>(null)
 
     const xrayMats = useMemo(() => {
