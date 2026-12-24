@@ -38,7 +38,7 @@ export function makeXrayMaterial(map?: THREE.Texture | null) {
                 gl_FragColor = vec4(uColor * glow, 1.0);
             }
         `,
-        transparent: true, // intersections of stem/buds are not showing
+        transparent: false, // intersections of stem/buds are not showing
         depthWrite: false, // lets back petals show through front ones
         side: THREE.DoubleSide, // draw both sides of each petal
         blending: THREE.AdditiveBlending, // overlaps add up = brighter, like x-ray film

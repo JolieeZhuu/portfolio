@@ -46,9 +46,14 @@ const PARTS = [
   { node: 'Plane066_leaf_0',        mat: 'leaf',         section: 'leaves' },
 ]
 
-export function Model({ xray = true, ...props }: ThreeElements['group'] & { xray?: boolean }) {
-    const { nodes, materials } = useGLTF('/models/lilies.glb') as GLTFResult
-    const [hovered, setHovered] = useState<string | null>(null)
+type ModelProps = ThreeElements['group'] & {
+    xray?: boolean;
+    onSendHoverLabel: (label: string) => void;
+}
+
+export function Model({ xray = true, onSendHoverLabel, ...props  }: ModelProps) {
+    const { nodes, materials } = useGLTF('/models/lilies.glb')
+    // const [hovered, setHovered] = useState<string | null>(null)
 
     const xrayMats = useMemo(() => {
         const out: Record<string, THREE.ShaderMaterial> = {}
@@ -66,14 +71,26 @@ export function Model({ xray = true, ...props }: ThreeElements['group'] & { xray
         return out
     }, [materials])
 
-    const over = (section: string) => (e: ThreeEvent<PointerEvent>) => {
-        e.stopPropagation() // only the closest part counts, not the ones behind it
-        setHovered(section)
-        document.body.style.cursor = 'pointer'
+    // const over = (section: string) => (e: ThreeEvent<PointerEvent>) => {
+    //     e.stopPropagation() // only the closest part counts, not the ones behind it
+    //     setHovered(section)
+    //     document.body.style.cursor = 'pointer'
+    // }
+    // const out = () => {
+    //     setHovered(null)
+    //     document.body.style.cursor = 'default'
+    // }
+    
+    // change label for analysis upon hover
+    const onFlowerHover = (section: string) => {
+        if (section === 'Material.003') section = 'Anther'
+        if (section === 'petal.001') section = 'Bud'
+        section = section.charAt(0).toUpperCase() + section.substring(1).toLowerCase()
+        console.log(section)
+        onSendHoverLabel(section)
     }
-    const out = () => {
-        setHovered(null)
-        document.body.style.cursor = 'default'
+    const onFlowerClick = (section: string) => {
+        console.log(section)
     }
 
     return (
@@ -85,6 +102,9 @@ export function Model({ xray = true, ...props }: ThreeElements['group'] & { xray
                         geometry={nodes[p.node].geometry}
                         material={xrayMats[p.mat]}
                         userData={{ xray: xrayMats[p.mat], real: glassMats[p.mat] }}
+                        onPointerOver={() => onFlowerHover(p.mat)}
+                        // onPointerOut={() => onFlowerHover("")}
+                        onClick={() => onFlowerClick(p.section)}
                     />
                 // <mesh
                 //     key={p.node}

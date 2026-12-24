@@ -1,18 +1,35 @@
 'use client'
 
-import { useRef, type PointerEvent } from 'react'
-import Image from 'next/image'
-import { motion, useMotionTemplate, useSpring, useTransform } from 'motion/react'
-import xrayFlower from '../../../public/images/xray_flower_aligned.png'
-import glassFlower from '../../../public/images/glass_flower_aligned.png'
+import { Canvas } from '@react-three/fiber'
+import { Suspense } from 'react'
+import { useGLTF, OrbitControls, Environment, Center, Bounds } from '@react-three/drei'
+import { Model } from '@/components/Lilies'
+import { FiPlus } from "react-icons/fi"
+
+import { useRef, useState, type PointerEvent } from 'react'
+import { motion, useSpring, useTransform } from 'motion/react'
+import { LensRenderer } from '@/components/LensRenderer'
 
 const SMALL = 20 // circle radius just outside the flower
-const LARGE = 150 // circle radius over the flower
+const LARGE = 100 // circle radius over the flower
 
 const follow = { stiffness: 400, damping: 40 }
 const grow = { stiffness: 200, damping: 22 }
 
+const MODEL_PATH = '/models/lilies.glb'
+
+// originally used to test out loading the model
+// function Model() {
+//     const { scene, nodes } = useGLTF(MODEL_PATH)
+//     console.log(Object.keys(nodes)) // glb file should have labels for the components of model
+//     return <primitive object={scene}/>
+// }
+
+useGLTF.preload(MODEL_PATH)
+
 export default function Home() {
+    const [hoverLabel, setHoverLabel] = useState<string>("")
+
     const flowerRef = useRef<HTMLDivElement>(null);
 
     const cursorX = useSpring(0, follow); // let's x and y change gradually (really cool!)
@@ -24,19 +41,7 @@ export default function Home() {
     const x = useTransform(() => cursorX.get() - size.get() / 2);
     const y = useTransform(() => cursorY.get() - size.get() / 2);
 
-    // MASKS ------------
-    const inside = 'linear-gradient(black, black)'; // acts as an inner mask to show real flower
-    // one for base, one for inner mask; we take the subtractive set (everything excluding the inner mask) to display the x-ray flower
-    const outside = 'linear-gradient(black, black), linear-gradient(black, black)'; 
-
-    // STYLING (transitions between numbers smoothly) ------------
-    const maskPositionInside = useMotionTemplate`${x}px ${y}px`; // define where the mask starts (using top left corner)
-    const maskSizeInside = useMotionTemplate`${size}px ${size}px`; // define size of the mask (square)
-
-    const maskPositionOutside = useMotionTemplate`clamp(-${size}px, ${x}px, 100% + ${size}px) clamp(-${size}px, ${y}px, 100% + ${size}px), 0px 0px`; 
-    const maskSizeOutside = useMotionTemplate`${size}px ${size}px, 100% 100%`;
-
-    const borderOpacity = useTransform(size, [0, 40], [0, 1]); // so the mask is transparent?
+    // with respect to the x and y placements, alter the positions of icon and text
 
     // keep track of cursor and update cursorX and cursorY accordingly
     const track = (e: PointerEvent, jump = false) => {
@@ -53,11 +58,16 @@ export default function Home() {
         }
     }
 
+    // passed to child props to determine what flower component user is hovered over
+    const handleLabelChange = (label: string) => {
+        setHoverLabel(label);
+    }
+
     return (
         <main
-            className="flex h-dvh items-center justify-center overflow-hidden"
+            className="flex h-dvh w-full items-center justify-center overflow-hidden"
             onPointerEnter={(e) => {
-                track(e, true)
+                track(e, true) // jump straight to the cursor on entry, no slide-in
                 radius.set(SMALL)
             }}
             onPointerMove={(e) => track(e)}
@@ -65,29 +75,45 @@ export default function Home() {
         >
             <div
                 ref={flowerRef}
-                className="relative aspect-[1954/3400] h-[calc(100dvh-10rem)]"
+                className="relative h-dvh w-full"
                 onPointerEnter={() => radius.set(LARGE)}
                 onPointerLeave={() => radius.set(SMALL)}
             >
-                <motion.div
-                    className="absolute inset-0"
-                    style={{ maskImage: outside, maskRepeat: 'no-repeat', maskComposite: 'exclude', maskSize: maskSizeOutside, maskPosition: maskPositionOutside }}
-                    >
-                    <Image src={xrayFlower} alt="" fill sizes="60vh" loading="eager" />
-                </motion.div>
-
-                <motion.div
-                    className="absolute inset-0"
-                    style={{ maskImage: inside, maskRepeat: 'no-repeat', maskSize: maskSizeInside, maskPosition: maskPositionInside, opacity: borderOpacity }}
-                >
-                    <Image src={glassFlower} alt="" fill sizes="60vh" loading="eager" />
-                </motion.div>
+                <Canvas className="absolute inset-0" camera={{ position: [0, 1, 4], fov: 50 }}>
+                    <ambientLight intensity={0.5} />
+                    <directionalLight position={[10, 10, 5]} intensity={1} />
+                    <Environment preset="warehouse" />
+                    <Suspense fallback={null}>
+                    <Bounds fit clip observe margin={1.2} maxDuration={0}>
+                        <Center>
+                            <group rotation={[0, Math.PI / 4, 0]}>   {/* [tilt forward/back, turn left/right, roll sideways] */}
+                            <Model onSendHoverLabel={handleLabelChange}/>
+                            </group>
+                        </Center>
+                    </Bounds>
+                    </Suspense>
+                    <LensRenderer x={x} y={y} size={size} />
+                    <OrbitControls
+                        makeDefault
+                        enablePan={false}
+                        enableZoom
+                        minDistance={100} // bro this zoom in zoom out doesn't work
+                        maxDistance={70}
+                        minPolarAngle={Math.PI / 3} // limit tilting up/down
+                        maxPolarAngle={Math.PI / 1.8}
+                    />
+                </Canvas>
 
                 <motion.div
                     className="absolute pointer-events-none"
                     style={{ border: '1px solid white', left: x, top: y, width: size, height: size }}
-                />
+                >
+                    <div className="grid w-full h-full place-items-end p-2">
+                        <FiPlus className='text-white size-8'/>
+                    </div>
+                    <div className="text-white">{hoverLabel}</div>
+                </motion.div>
             </div>
         </main>
     )
-}
+};

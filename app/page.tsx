@@ -10,7 +10,7 @@ import { type ChangeEvent, useCallback, useState } from 'react';
 import { Button } from "@/components/ui/button";
 
 import dynamic from 'next/dynamic'
-const Test = dynamic(() => import('./(with-bg)/test/page'), { ssr: false })
+const Test = dynamic(() => import('./(with-bg)/home/page'), { ssr: false })
 
 
 export default function Home() {
