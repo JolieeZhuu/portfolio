@@ -3,9 +3,8 @@
 import { useRef, type PointerEvent } from 'react'
 import Image from 'next/image'
 import { motion, useMotionTemplate, useSpring, useTransform } from 'motion/react'
-import xrayFlower from '../../images/xray_flower_aligned.png'
-import glassFlower from '../../images/glass_flower_aligned.png'
-import { white } from 'next/dist/lib/picocolors';
+import xrayFlower from '../../../public/images/xray_flower_aligned.png'
+import glassFlower from '../../../public/images/glass_flower_aligned.png'
 
 const SMALL = 20 // circle radius just outside the flower
 const LARGE = 150 // circle radius over the flower
