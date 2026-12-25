@@ -15,6 +15,7 @@ import { useState, useMemo } from 'react'
 import { makeXrayMaterial } from './xrayMaterial'
 import { makeGlassMaterial } from './glassMaterial'
 import Part from './Part' 
+import { SectionKey } from './overview-cards/OverviewCard'
 
 type GLTFResult = GLTF & {
     nodes: {
@@ -37,23 +38,32 @@ type GLTFResult = GLTF & {
 }
 
 // top of Lilies.tsx, outside the component
-const PARTS = [
-  { node: 'Plane066_petal_0',       mat: 'petal',        section: 'petals' },
-  { node: 'Plane066_petal001_0',    mat: 'petal.001',    section: 'leaves' },
-  { node: 'Plane066_stamen_0',      mat: 'stamen',       section: 'petals' },
-  { node: 'Plane066_Material003_0', mat: 'Material.003', section: 'petals' },
-  { node: 'Plane066_stem_0',        mat: 'stem',         section: 'stem' },
-  { node: 'Plane066_leaf_0',        mat: 'leaf',         section: 'leaves' },
+export const PARTS = [
+  { node: 'Plane066_petal_0',       mat: 'petal',        section: 'petals', label: 'Petal',  page: 'Projects' },
+  { node: 'Plane066_petal001_0',    mat: 'petal.001',    section: 'leaves', label: 'Bud',    page: 'Experience' },
+  { node: 'Plane066_stamen_0',      mat: 'stamen',       section: 'petals', label: 'Stamen', page: 'Projects' },
+  { node: 'Plane066_Material003_0', mat: 'Material.003', section: 'petals', label: 'Anther', page: 'Projects' },
+  { node: 'Plane066_stem_0',        mat: 'stem',         section: 'stem',   label: 'Stem',   page: 'Skills & Education' },
+  { node: 'Plane066_leaf_0',        mat: 'leaf',         section: 'leaves', label: 'Leaf',   page: 'Experience' },
 ] as const
+
+const LABELOVERVIEW: Record<string, SectionKey> = {
+    'Petal': 'projects',
+    'Bud': 'experience',
+    'Stamen': 'about',
+    'Anther': 'about',
+    'Stem': 'skills',
+    'Leaf': 'experience'
+}
 
 type ModelProps = ThreeElements['group'] & {
     xray?: boolean;
     onSendHoverLabel: (label: string) => void;
+    onSendActiveLabel: (label: SectionKey) => void;
 }
 
-export function Model({ xray = true, onSendHoverLabel, ...props  }: ModelProps) {
+export function Model({ xray = true, onSendHoverLabel, onSendActiveLabel, ...props  }: ModelProps) {
     const { nodes, materials } = useGLTF('/models/lilies.glb') as unknown as GLTFResult
-    // const [hovered, setHovered] = useState<string | null>(null)
 
     const xrayMats = useMemo(() => {
         const out: Record<string, THREE.ShaderMaterial> = {}
@@ -70,27 +80,13 @@ export function Model({ xray = true, onSendHoverLabel, ...props  }: ModelProps) 
         }
         return out
     }, [materials])
-
-    // const over = (section: string) => (e: ThreeEvent<PointerEvent>) => {
-    //     e.stopPropagation() // only the closest part counts, not the ones behind it
-    //     setHovered(section)
-    //     document.body.style.cursor = 'pointer'
-    // }
-    // const out = () => {
-    //     setHovered(null)
-    //     document.body.style.cursor = 'default'
-    // }
     
     // change label for analysis upon hover
     const onFlowerHover = (section: string) => {
-        if (section === 'Material.003') section = 'Anther'
-        if (section === 'petal.001') section = 'Bud'
-        section = section.charAt(0).toUpperCase() + section.substring(1).toLowerCase()
-        console.log(section)
         onSendHoverLabel(section)
     }
     const onFlowerClick = (section: string) => {
-        console.log(section)
+        onSendActiveLabel(LABELOVERVIEW[section])
     }
 
     return (
@@ -102,17 +98,19 @@ export function Model({ xray = true, onSendHoverLabel, ...props  }: ModelProps) 
                         geometry={nodes[p.node].geometry}
                         material={xrayMats[p.mat]}
                         userData={{ xray: xrayMats[p.mat], real: glassMats[p.mat] }}
-                        onPointerOver={() => onFlowerHover(p.mat)}
-                        // onPointerOut={() => onFlowerHover("")}
-                        onClick={() => onFlowerClick(p.section)}
+                        onPointerOver={(e) => {
+                            e.stopPropagation() // prevents overlapping hover events (so hover at closest part instead)
+                            onFlowerHover(p.label)
+                        }}
+                        onPointerOut={(e) => {
+                            e.stopPropagation()
+                            onFlowerHover('')}
+                        }
+                        onClick={(e) => {
+                            e.stopPropagation()
+                            onFlowerClick(p.label)
+                        }}
                     />
-                // <mesh
-                //     key={p.node}
-                //     geometry={nodes[p.node].geometry}
-                //     material={hovered === p.section ? materials[p.mat] : xrayMats[p.mat]}
-                //     onPointerOver={over(p.section)}
-                //     onPointerOut={out}
-                // />
                 ))}
             </group>
         </group>

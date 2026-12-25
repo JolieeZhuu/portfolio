@@ -1,26 +1,12 @@
 "use client"
 
-import { TypeAnimation } from "react-type-animation";
-import TypeIt from "typeit-react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { Badge } from "@/components/ui/badge";
-
-import { type ChangeEvent, useCallback, useState } from 'react';
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
 import dynamic from 'next/dynamic'
+
 const Test = dynamic(() => import('./(with-bg)/home/page'), { ssr: false })
 
-
 export default function Home() {
-
-    const router = useRouter();
-
-    function sendToHomePage() {
-        console.log("clicked")
-        router.push('/home')
-    }
 
     return (
         <div className="flex flex-col items-center justify-center h-screen gap-10 text-zinc-400">
@@ -35,7 +21,9 @@ export default function Home() {
                 <p>A repository of my accomplishments and things I’m currently growing.</p>
             </div>
 
-            <Button className="bg-transparent border-zinc-500 p-7 hover:bg-zinc-700" variant="default" onClick={sendToHomePage}>click to enter garden</Button>
+            <Link href="/home">
+                <Button className="bg-transparent border-zinc-500 p-7 hover:bg-zinc-700" variant="default">click to enter garden</Button>
+            </Link>
             {/* will need animation upon entering garden (like float up) */}
         </div>
     )
