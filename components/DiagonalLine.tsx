@@ -1,4 +1,4 @@
-import { type Side } from "@/app/(with-bg)/home/page";
+import { type Side } from "./FlowerModel";
 
 export default function DiagonalLine({ h, v, label, L = 56 }: Side & { label: string; L?: number}) {
     const x1 = h === 'left' ? L : 0
@@ -20,7 +20,7 @@ export default function DiagonalLine({ h, v, label, L = 56 }: Side & { label: st
                 <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="white" strokeWidth={1} />
             </svg>
             <span
-                className="absolute whitespace-nowrap p-1 text-sm text-white"
+                className="absolute whitespace-nowrap p-1 text-lg text-white"
                 style={{
                     left: x2,
                     top: y2,
