@@ -8,13 +8,12 @@ Title: Lilies
 */
 
 import * as THREE from 'three'
-import { ThreeElements, ThreeEvent } from '@react-three/fiber'
+import { ThreeElements } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import { makeXrayMaterial } from './xrayMaterial'
 import { makeGlassMaterial } from './glassMaterial'
-import Part from './Part' 
 import { SectionKey } from './overview-cards/OverviewCard'
 
 type GLTFResult = GLTF & {
@@ -108,6 +107,7 @@ export function Model({ xray = true, onSendHoverLabel, onSendActiveLabel, ...pro
                         }
                         onClick={(e) => {
                             e.stopPropagation()
+                            console.log(e.point.toArray().map((n) => +n.toFixed(2)))
                             onFlowerClick(p.label)
                         }}
                     />
@@ -118,3 +118,4 @@ export function Model({ xray = true, onSendHoverLabel, onSendActiveLabel, ...pro
 }
 
 useGLTF.preload('/models/lilies.glb')
+
