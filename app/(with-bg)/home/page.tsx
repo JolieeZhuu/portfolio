@@ -12,7 +12,7 @@ export default function Home() {
 
     return (
         <div className="relative h-dvh w-full overflow-hidden">
-            <div className={`h-dvh transition-[width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${active ? 'w-1/2' : 'w-full'}`}>
+            <div className={`h-dvh transition-[width] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${active ? 'md:w-1/2 w-0' : 'w-full'}`}>
                 <FlowerModel onSelect={setActive} interactive={!active} active={active} />
             </div>
             {/* slide in slide out the overview panel */}
@@ -21,7 +21,7 @@ export default function Home() {
                     active && (
                         <motion.aside
                             key="overview"
-                            className='absolute inset-y-0 right-0 w-1/2'
+                            className='absolute inset-y-0 right-0 md:w-1/2 w-full'
                             initial={{ x: '100%', opacity: 0 }} // starting point
                             animate={{ x: 0, opacity: 1 }} // destination
                             exit={{ x: '100%', opacity: 0 }} // where it goes when removed

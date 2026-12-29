@@ -3,6 +3,19 @@ import SummaryCard from "./SummaryCard"
 export default function ExperienceOverview() {
     return (
         <div className="flex flex-col text-zinc-300 gap-2">
+            <div>
+                <h1 className="text-xl">Experience</h1>
+            </div>
+            <div className="flex items-start gap-5">
+                <div className="flex gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"></span>
+                    <p className="text-zinc-600 text-sm">Leaf</p>
+                </div>
+                <div className="flex gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"></span>
+                    <p className="text-zinc-600 text-sm">Bud</p>
+                </div>
+            </div>
             <p className="my-5">Below is a list of experience I have, 
                 or am currently working towards. This includes work and 
                 extracurricular activities.

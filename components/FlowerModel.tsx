@@ -198,17 +198,19 @@ export default function FlowerModel({ onSelect, active, interactive = true }: {
                             <Info/>
                         </button>
                     } />
-                    <DialogContent className="sm:max-w-md bg-[#262626] border border-zinc-700 text-zinc-300">
+                    <DialogContent className="sm:max-w-md bg-[#262626] border border-zinc-700 text-zinc-300 p-7">
                         <DialogHeader>
                             <DialogTitle className="text-zinc-300 text-lg">Info: Tips & Credits</DialogTitle>
                         </DialogHeader>
-                        <div className="flex flex-col items-center gap-4">
+                        <div className="flex flex-col gap-7">
                             <div className="text-sm text-zinc-300">
                                 Hover over anywhere on the flower to analyze by colour. If you want to learn more about a flower component, click on it. Hope you have fun interacting with my website!
                             </div>
                             <div className="text-sm text-zinc-300">
-                                <h1 className="text-lg">Credits</h1>
-                                <p>"Lilies" (https://skfb.ly/6V9YF) by sligocreatures is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).</p>
+                                <h1 className="text-lg">Credits 
+                                    <span className="text-zinc-500"> (3D model)</span>
+                                </h1>
+                                <a href="https://skfb.ly/6V9YF" className="underline hover:text-zinc-400">"Lilies" by sligocreatures</a>
                             </div>
                         </div>
                     </DialogContent>

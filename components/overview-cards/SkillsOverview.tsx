@@ -11,8 +11,16 @@ function BetterBadge({ label }: { label: string }) {
 
 export default function SkillsOverview() {
     return (
-        <div className="flex flex-col text-zinc-300 mt-5 gap-3">
+        <div className="flex flex-col text-zinc-300 gap-2">
             <div>
+                <h1 className="text-xl">Education & Skills
+                </h1>
+            </div>
+            <div className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"></span>
+                <p className="text-zinc-600 text-sm">Stem</p>
+            </div>
+            <div className="mt-3">
                 <h1 className="text-lg mb-2">Education</h1>
                 <div className="flex flex-col gap-5">
                     <SummaryCard
