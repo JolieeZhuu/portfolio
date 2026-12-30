@@ -20,7 +20,7 @@ export default function ArtLog() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Ongoing</td>
+                            <td className="text-yellow-600">Ongoing</td>
                             <td>Spring Boot, React + Vite, Supabase</td>
                             <td>Private (for small business)</td>
                         </tr>
@@ -28,10 +28,13 @@ export default function ArtLog() {
                 </table>
             </div>
             <div className="">
-                <h2 className="text-xl font-semibold">Project Overview</h2>
-                <p>Art Log is a web application I am currently building for the front-desk workers at my local art studio. It is intended to automate tasks for the front-desk workers, such managing student attendances and payment processes. It features a RBAC system, automatic announcement calls, search tables, and studio statistics and summaries.</p>
+                <h2 className="text-xl font-semibold mb-2">Project Overview</h2>
+                <p>Art Log is a web application I am currently building for the front-desk workers at my local art studio. It is intended to automate tasks for the front-desk workers, such managing student attendances and payment processes. It features a RBAC authentication system, automatic announcement calls, search tables, and studio statistics and summaries. This was actually my very first full-stack application, and I've been working on it for around 2 years now! I'm hoping to complete it in 2027 :D</p>
             </div>
-            <h2 className="text-xl font-semibold">Dev Logs</h2>
+            <div>
+                <h2 className="text-xl font-semibold mb-2">Dev Logs</h2>
+                <p>I'll update you guys soon! Everything's on Obsidian (my beloved) so it'll take a while to move it here.</p>
+            </div>
         </div>
     )
 };

@@ -38,7 +38,7 @@ export default function Portfolio() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Complete</td>
+                            <td className="text-green-600">Complete</td>
                             <td>
                                 <div className="border-b border-transparent">
                                     NextJS, ThreeJS, Tailwind
@@ -120,6 +120,9 @@ export default function Portfolio() {
                         <CarouselNext className="border border-zinc-300 text-zinc-300 bg-transparent hover:bg-zinc-500"/>
                     </Carousel>
                 </div>
+            </div>
+            <div>
+                Written by: Jolie Zhu :)
             </div>
         </div>
     )

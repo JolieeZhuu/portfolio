@@ -20,7 +20,7 @@ export default function Portfolio() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Complete</td>
+                            <td className="text-green-600">Complete</td>
                             <td>
                                 <div className="border-b border-transparent">
                                     React, Flask, Python

@@ -20,7 +20,7 @@ export default function Portfolio() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Complete</td>
+                            <td className="text-green-600">Complete</td>
                             <td>
                                 <div className="border-b border-transparent">
                                     Android Studio, Firebase, Java
@@ -41,7 +41,7 @@ export default function Portfolio() {
             </div>
             <div className="">
                 <h2 className="text-xl font-semibold">Project Overview</h2>
-                <p>Art Log is a web application I am currently building for the front-desk workers at my local art studio. It is intended to automate tasks for the front-desk workers, such managing student attendances and payment processes. It features a RBAC system, automatic announcement calls, search tables, and studio statistics and summaries.</p>
+                <p>The TAAM Inventory Management System is an Android application that we developed in order to help the admins of the Toronto Asian Art Museum (TAAM) with storing their inventory of artifacts, adding/editing/deleting artifacts, and displaying it online for any authenticated users to interact with via comment sections, saved collections, and likes.</p>
             </div>
             <h2 className="text-xl font-semibold">Dev Logs</h2>
         </div>
