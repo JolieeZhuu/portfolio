@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, JetBrains_Mono, Carlito } from "next/font/google";
 import localFont from 'next/font/local';
 import "@/app/globals.css"
 import { cn } from "@/lib/utils";
@@ -22,6 +22,11 @@ const atkinsonMono = localFont({
     fallback: ['monospace']
 });
 
+const carlito = Carlito({
+  weight: ['400', '700'],
+  subsets: ['latin'],
+});
+
 export const metadata: Metadata = {
   title: "Jolie Zhu",
   description: "",
@@ -36,7 +41,7 @@ export default function RootLayout({
     <>
         <html
         lang="en"
-        className={cn("h-full h-screen overflow-y-auto scrollbar-thin scrollbar-thumb-[var(--secondary)]", "antialiased", jetbrainsMono.className, geistSans.variable, geistMono.variable, "font-mono", jetbrainsMono.variable)}
+        className={cn("h-full h-screen overflow-y-auto scrollbar-thin scrollbar-thumb-[var(--secondary)]", "antialiased", atkinsonMono.className, jetbrainsMono.className, geistSans.variable, geistMono.variable, "font-mono", jetbrainsMono.variable)}
         >
         <body className="min-h-full flex flex-col">
             <div className="flex flex-col">

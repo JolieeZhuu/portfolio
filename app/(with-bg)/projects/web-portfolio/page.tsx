@@ -8,14 +8,14 @@ import {
     CarouselPrevious,
 } from "@/components/ui/carousel"
 import Image from "next/image"
-import welcomeShot from "@/public/projects/welcomeShot.png"
-import projectsShot from "@/public/projects/projectsShot.png"
-import projectsZoom from "@/public/projects/projectsZoom.png"
-import skillsShot from "@/public/projects/skillsShot.png"
-import skillsZoom from "@/public/projects/skillsZoom.png"
-import galleryShot from "@/public/projects/galleryShot.png"
-import educationShot from "@/public/projects/educationShot.png"
-import educationZoom from "@/public/projects/educationZoom.png"
+import welcomeShot from "@/public/projects/portfolio/welcomeShot.png"
+import projectsShot from "@/public/projects/portfolio/projectsShot.png"
+import projectsZoom from "@/public/projects/portfolio/projectsZoom.png"
+import skillsShot from "@/public/projects/portfolio/skillsShot.png"
+import skillsZoom from "@/public/projects/portfolio/skillsZoom.png"
+import galleryShot from "@/public/projects/portfolio/galleryShot.png"
+import educationShot from "@/public/projects/portfolio/educationShot.png"
+import educationZoom from "@/public/projects/portfolio/educationZoom.png"
 
 const WIREFRAMES = [welcomeShot, projectsShot, projectsZoom, galleryShot, skillsShot, skillsZoom, educationShot, educationZoom]
 

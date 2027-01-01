@@ -4,12 +4,12 @@ import ProjectCard from "@/components/projects/ProjectCard"
 import Reveal from "@/components/projects/Reveal"
 
 const PROJECTS = [
-    { label: "Art Log", tags: ["SWE", "Ongoing"] },
-    { label: "Voxcam", tags: ["ML", "Ongoing"]  },
-    { label: "ECC Mathematical Survey Paper", tags: ["MISC", "Complete"] },
-    { label: "Deepfake Detector", tags: ["ML", "Complete"]  },
-    { label: "Web Portfolio", tags: ["SWE", "Complete"] },
-    { label: "TAAM Inventory Management System", tags: ["SWE", "Complete"]  },
+    { label: "Art Log", tags: ["SWE", "Ongoing"], img: "/projects/gallery1.png" },
+    { label: "Voxcam", tags: ["ML", "Ongoing"], img: "/projects/gallery2.png"  },
+    { label: "ECC Mathematical Survey Paper", tags: ["MISC", "Complete"], img: "/projects/gallery3.png" },
+    { label: "Deepfake Detector", tags: ["ML", "Complete"], img: "/projects/gallery4.png"  },
+    { label: "Web Portfolio", tags: ["SWE", "Complete"], img: "/projects/gallery5.png" },
+    { label: "TAAM Inventory Management System", tags: ["SWE", "Complete"], img: "/projects/gallery6.png"  },
     // { label: "PathoQuery", tags: ["SWE", "Complete"] },
     // { label: "The Tale of Two Sequences & Fingerprints", tags: ["SWE", "Complete"] },
     // { label: "Blogs", tags: ["MISC", "Ongoing"] }

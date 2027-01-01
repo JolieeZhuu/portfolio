@@ -57,7 +57,7 @@ export default function Deepfake() {
                 <p>Our pipeline for this project is shown below:</p>
                 <div className="flex justify-center items-center">
                     <Image
-                        src="/projects/deepfakePipeline.png"
+                        src="/projects/deepfake-detector/deepfakePipeline.png"
                         alt="Deepfake Detector Pipeline"
                         width={700}
                         height={500}
@@ -133,7 +133,7 @@ export default function Deepfake() {
             </div>
             <div className="flex flex-col gap-3">
                 <h2 className="text-xl font-semibold">Paper</h2>
-                <PdfViewerClient fileUrl='/projects/Comparative_Analysis_on_Machine_Learning_Models_for_Image-Based_Deepfake_Detection.pdf'/>
+                <PdfViewerClient fileUrl='/projects/deepfake-detector/Comparative_Analysis_on_Machine_Learning_Models_for_Image-Based_Deepfake_Detection.pdf'/>
             </div>
             <div>
                 Written by: Jolie Zhu :)

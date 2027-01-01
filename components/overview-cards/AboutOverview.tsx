@@ -19,7 +19,7 @@ export default function AboutOverview() {
                     Hey there! I'm Jolie, a computer science specialist at the University of Toronto pursuing a minor in statistics. One of my favourite passtimes is to learn and try new things. Recently I've been interested in computer vision, perception engineering, and multi-view reconstruction, and was offered a research developer role with UTMIST's research team to design a novel pipeline and improve urban planning digitally! 
                 </div>
                 <div>
-                    In general, I have knowledge in software development, design, cryptography, and programming through hackathons, personal/academic projects, club activities, and previous work experience. I aim to discover work/research in the intersections of software engineering, machine learning, and cybersecurity, to protect user privacy and build concrete systems that mitigate threats and attacks. So I hope you enjoy venturing through my portfolio and learn about my journey. Thanks for visiting my website :)
+                    In general, I have knowledge in software development, design, cryptography, and programming through hackathons, personal/academic projects, club activities, and previous work experience. I aim to discover work/research in the intersections of software engineering, machine learning, and cybersecurity, to protect user privacy and build concrete systems that mitigate threats and attacks. So I hope you enjoy venturing through my portfolio and learn about my journey. Thanks for visiting my website!
                 </div>
                 <div>
                     <h1 className="text-lg mb-2">Recent Updates</h1>

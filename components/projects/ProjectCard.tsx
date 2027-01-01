@@ -14,10 +14,13 @@ export default function ProjectCard({ label, tags, img }: { label: string, tags:
     return (
         <Link href={`/projects/${link}`}>
             <div>
-                <div className="border border-zinc-400 h-75">
+                <div className="relative border border-zinc-400 h-75 w-full">
                     <Image
                         src={img}
                         alt={img}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 256px"
+                        className="object-cover"
                     />
                 </div>
                 <div className="flex mt-2 justify-between">

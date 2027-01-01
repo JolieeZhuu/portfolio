@@ -48,9 +48,6 @@ export default function ECC() {
                     </tbody>
                 </table>
             </div>
-            <div>
-                Authors: Aaron Wang, Amy Zhang, Jolie Zhu
-            </div>
             <div className="flex flex-col gap-3">
                 <h2 className="text-xl font-semibold">Abstract</h2>
                 <p>Reliable transmission of data through noisy channels and subsequent corruption motivates the study of error-correcting codes. The challenge lies in balancing efficiency of data representation with tolerance and robustness against error. In this paper, we establish the foundational mathematics underpinning coding theory through the concepts of Hamming distance & weights, and characterize error detection and correction capabilities of general codes. We then explore and prove the Sphere-Packing, Singleton, and Gilbert-Varshamov bounds on code size. Thereafter, we investigate linear codes, exploit their algebraic structure to encode and decode through generator and parity-check matrices, cosets, and vector syndromes. We further examine perfect codes, duality and self-duality, and consolidate these ideas through the study of perfect codes such as Hamming and Golay codes.</p>
@@ -93,7 +90,7 @@ export default function ECC() {
             </table>
             <div className="flex flex-col gap-3">
                 <h2 className="text-xl font-semibold">Paper</h2>
-                <PdfViewerClient fileUrl='/projects/An_Exploration_of_the_Basics_of_Error_Correcting_Codes_Aaron_Amy_Jolie.pdf'/>
+                <PdfViewerClient fileUrl='/projects/ecc-paper/An_Exploration_of_the_Basics_of_Error_Correcting_Codes_Aaron_Amy_Jolie.pdf'/>
             </div>
         </div>
     )
